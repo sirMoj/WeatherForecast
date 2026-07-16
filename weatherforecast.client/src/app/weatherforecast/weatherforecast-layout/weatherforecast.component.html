@@ -1,0 +1,58 @@
+<ejs-chart id="chart-container"
+           [primaryXAxis]="primaryXAxis"
+           [primaryYAxis]="primaryYAxis"
+           [axes]="axes"
+           [tooltip]="tooltip"
+           (tooltipRender)="tooltipRender($event)"
+           [legendSettings]="{ visible: true }"
+           [title]="title">
+
+  <e-series-collection>
+
+    <e-series [dataSource]="chartData"
+              type="Line"
+              xName="date"
+              yName="temperature"
+              yAxisName="primaryYAxis"
+              name="Temperature"
+              width="3"
+              [marker]="{ visible: true }">
+    </e-series>
+
+
+    <e-series [dataSource]="chartData"
+              type="Line"
+              xName="date"
+              yName="wind_speed"
+              yAxisName="windAxis"
+              name="Wind Speed"
+              width="3"
+              [marker]="{ visible: true }">
+    </e-series>
+
+
+    <e-series [dataSource]="chartData"
+              type="Line"
+              xName="date"
+              yName="rain_sum"
+              yAxisName="rainAxis"
+              name="Rain"
+              width="3"
+              [marker]="{ visible: true }">
+    </e-series>
+
+
+    <e-series [dataSource]="chartData"
+              type="Line"
+              xName="date"
+              yName="weather"
+              yAxisName="weatherAxis"
+              name="Weather Code"
+              width="3"
+              [marker]="{ visible: true }">
+    </e-series>
+
+
+  </e-series-collection>
+
+</ejs-chart>
